@@ -145,11 +145,3 @@ else{
 
 //filtres[Nom] = params.get("q");
 
-
-
-
-
-
-
-
-

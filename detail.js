@@ -63,7 +63,7 @@ const container = document.getElementById("container");
 const header = document.getElementById("header");
 header.innerHTML = 
         `
-            <img src="pokemon_gif/${detail_poke.Nom}.gif" alt="${detail_poke.Nom}" width="300">
+            <img src="pokemon_gif/${detail_poke.Nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.gif" alt="${detail_poke.Nom}" width="300">
 
             <div class="detail">
                 <h1>N°${detail_poke.id} ${detail_poke.Nom}</h1>
@@ -134,16 +134,17 @@ info_section2.innerHTML =
                 <div class="alternative-forms-grid">
                     <div class="alternative-form">
                         <span>Forme Normale</span>
-                        <img src="images/${detail_poke.Nom}-RFVF.png" alt=" ${detail_poke.Nom} Normale" width="150">        
+                        <img src="images/${detail_poke.Nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}-RFVF.png" alt=" ${detail_poke.Nom} Normale" width="150">        
                     </div>
                     <div class="alternative-form">
                         <span>Forme Shiny</span>
-                        <img src="images/${detail_poke.Nom}Shiny.png" alt="${detail_poke.Nom} Shiny" width="150">
+                        <img src="images/${detail_poke.Nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}Shiny.png" alt="${detail_poke.Nom} Shiny" width="150">
                     </div>
                 </div>
             </div>
     `;
 info_grid.appendChild(info_section2);
+
 
 const detail_evo = document.getElementById("info_section3");
 
@@ -160,7 +161,7 @@ if(detail_poke.Stade_Evolution === 1){
                 <div class="list_evo">
                     <div class="evo_box">
                         <a href="#" class="chaine-evolution">
-                            <img src="images/${detail_poke.Nom}-RFVF.png" alt="${detail_poke.Nom}" width="80">
+                            <img src="images/${detail_poke.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke.Nom}" width="80">
                             <span>${detail_poke.Nom}</span>
                             <span>
                                 <img src="imagestypes/Type_${detail_poke.Type1}_EV.png" alt="${detail_poke.Type1}" width="50">
@@ -179,7 +180,7 @@ if(detail_poke.Stade_Evolution === 1){
                         </div>
                         <div class="next-evo">
                         <a href="#" class="chaine-evolution">
-                            <img src="images/${detail_poke2.Nom}-RFVF.png" alt="${detail_poke2.Nom}" width="80">
+                            <img src="images/${detail_poke2.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke2.Nom}" width="80">
                             <span>${detail_poke2.Nom}</span>
                             <span>
                                 <img src="imagestypes/Type_${detail_poke2.Type1}_EV.png" alt="${detail_poke2.Type1}" width="50">
@@ -187,12 +188,13 @@ if(detail_poke.Stade_Evolution === 1){
                             </span>
                         </a>
                         </div>
-                    </div>
+                    </div>`
 
                     
+if(detail_poke2.Evolution_Suivante !== ""){
 
-
-                   <div class="evo_box-suivante">
+detail_evo.innerText +=
+                   `<div class="evo_box-suivante">
                         <div class="next-symbole">
                             <div class="symbole">
                                 <i class="fleche-evo-suivante">➜</i>
@@ -201,7 +203,7 @@ if(detail_poke.Stade_Evolution === 1){
                         </div>
                         <div class="next-evo">
                             <a href="#" class="chaine-evolution">
-                                <img src="images/${detail_poke3.Nom}-RFVF.png" alt="${detail_poke3.Nom}" width="80">
+                                <img src="images/${detail_poke3.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke3.Nom}" width="80">
                                 <span>${detail_poke3.Nom}</span>
                                 <span>
                                     <img src="imagestypes/Type_${detail_poke3.Type1}_EV.png" alt="${detail_poke3.Type1}" width="50">
@@ -212,6 +214,7 @@ if(detail_poke.Stade_Evolution === 1){
                     </div>
                 </div>
         `;
+}
 }
 if(detail_poke.Stade_Evolution === 2){
     console.log(detail_poke);
@@ -226,7 +229,7 @@ if(detail_poke.Stade_Evolution === 2){
                 <div class="list_evo">
                     <div class="evo_box">
                         <a href="#" class="chaine-evolution">
-                            <img src="images/${detail_poke_precedent.Nom}-RFVF.png" alt="${detail_poke_precedent.Nom}" width="80">
+                            <img src="images/${detail_poke_precedent.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke_precedent.Nom}" width="80">
                             <span>${detail_poke_precedent.Nom}</span>
                             <span>
                                 <img src="imagestypes/Type_${detail_poke_precedent.Type1}_EV.png" alt="${detail_poke_precedent.Type1}" width="50">
@@ -245,7 +248,7 @@ if(detail_poke.Stade_Evolution === 2){
                         </div>
                         <div class="next-evo">
                         <a href="#" class="chaine-evolution">
-                            <img src="images/${detail_poke.Nom}-RFVF.png" alt="${detail_poke.Nom}" width="80">
+                            <img src="images/${detail_poke.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke.Nom}" width="80">
                             <span>${detail_poke.Nom}</span>
                             <span>
                                 <img src="imagestypes/Type_${detail_poke.Type1}_EV.png" alt="${detail_poke.Type1}" width="50">
@@ -253,9 +256,12 @@ if(detail_poke.Stade_Evolution === 2){
                             </span>
                         </a>
                         </div>
-                    </div>
+                    </div>`;
 
+if(detail_poke.Evolution_Suivante !== ""){
 
+detail_evo.innerText +=
+            `
                     <div class="evo_box-suivante">
                         <div class="next-symbole">
                             <div class="symbole">
@@ -265,7 +271,7 @@ if(detail_poke.Stade_Evolution === 2){
                         </div>
                         <div class="next-evo">
                             <a href="#" class="chaine-evolution">
-                                <img src="images/${detail_poke_suivant.Nom}-RFVF.png" alt="${detail_poke_suivant.Nom}" width="80">
+                                <img src="images/${detail_poke_suivant.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke_suivant.Nom}" width="80">
                                 <span>${detail_poke_suivant.Nom}</span>
                                 <span>
                                     <img src="imagestypes/Type_${detail_poke_suivant.Type1}_EV.png" alt="${detail_poke_suivant.Type1}" width="50">
@@ -276,6 +282,7 @@ if(detail_poke.Stade_Evolution === 2){
                     </div>
                 </div>
         `;
+}
 }
 if(detail_poke.Stade_Evolution === 3){
     console.log(detail_poke);
@@ -290,7 +297,7 @@ if(detail_poke.Stade_Evolution === 3){
                 <div class="list_evo">
                     <div class="evo_box">
                         <a href="#" class="chaine-evolution">
-                            <img src="images/${detail_poke_precedent2.Nom}-RFVF.png" alt="${detail_poke_precedent2.Nom}" width="80">
+                            <img src="images/${detail_poke_precedent2.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke_precedent2.Nom}" width="80">
                             <span>${detail_poke_precedent2.Nom}</span>
                             <span>
                                 <img src="imagestypes/Type_${detail_poke_precedent2.Type1}_EV.png" alt="${detail_poke_precedent2.Type1}" width="50">
@@ -309,7 +316,7 @@ if(detail_poke.Stade_Evolution === 3){
                         </div>
                         <div class="next-evo">
                         <a href="#" class="chaine-evolution">
-                            <img src="images/${detail_poke_precedent1.Nom}-RFVF.png" alt="${detail_poke_precedent1.Nom}" width="80">
+                            <img src="images/${detail_poke_precedent1.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke_precedent1.Nom}" width="80">
                             <span>${detail_poke_precedent1.Nom}</span>
                             <span>
                                 <img src="imagestypes/Type_${detail_poke_precedent1.Type1}_EV.png" alt="${detail_poke_precedent1.Type1}" width="50">
@@ -329,7 +336,7 @@ if(detail_poke.Stade_Evolution === 3){
                         </div>
                         <div class="next-evo">
                             <a href="#" class="chaine-evolution">
-                                <img src="images/${detail_poke.Nom}-RFVF.png" alt="${detail_poke.Nom}" width="80">
+                                <img src="images/${detail_poke.Nom.replace(/[éèêë]/g, 'e')}-RFVF.png" alt="${detail_poke.Nom}" width="80">
                                 <span>${detail_poke.Nom}</span>
                                 <span>
                                     <img src="imagestypes/Type_${detail_poke.Type1}_EV.png" alt="${detail_poke.Type1}" width="50">

@@ -151,3 +151,4 @@ export const pokemon = [
     {id : 150, Nom : "Mewtwo", Type1: "Psy", Type2: "", Image:"/images/mewtwo.png", Taille: 2.0, Poid : 122, PV: 106, Attaque: 110, Defence: 90, Vitesse: 130, Attaque_Spe: 154, Defence_Spe: 90, Famille_Oeuf: "Inconnu", Pourcent_Male: 0, Pourcent_Femelle: 0, Evolution_Precedente: "", Evolution_Suivante: "", Stade_Evolution: 1, Niveau_Evolution: null, Description: "Créé par manipulation génétique, c'est le Pokémon le plus puissant. Il a un cœur sans pitié."},
     {id : 151, Nom : "Mew", Type1: "Psy", Type2: "", Image:"/images/mew.png", Taille: 0.4, Poid : 4, PV: 100, Attaque: 100, Defence: 100, Vitesse: 100, Attaque_Spe: 100, Defence_Spe: 100, Famille_Oeuf: "Inconnu", Pourcent_Male: 0, Pourcent_Femelle: 0, Evolution_Precedente: "", Evolution_Suivante: "", Stade_Evolution: 1, Niveau_Evolution: null, Description: "Il maîtrise tous les types d'attaques. On dit qu'il possède le code génétique de tous les Pokémon."}
 ];
+
